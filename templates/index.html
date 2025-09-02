@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Crawler</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Web Crawler</h1>
+    <form action="/search" method="post">
+        <input type="text" name="query" placeholder="Enter a product to search for on OLX">
+        <button type="submit">Search</button>
+    </form>
+
+    <div id="results">
+        <!-- Search results will be displayed here -->
+    </div>
+</body>
+</html>

@@ -1,6 +1,5 @@
 from selenium import webdriver
-from selenium.webdriver.chrome.service import Service as ChromeService
-from webdriver_manager.chrome import ChromeDriverManager
+from selenium.webdriver.firefox.service import Service as FirefoxService
 from bs4 import BeautifulSoup
 import time
 
@@ -11,7 +10,7 @@ def get_product_details(driver, url):
     details = {}
     try:
         driver.get(url)
-        time.sleep(2) # A shorter wait should be enough here
+        time.sleep(2)
 
         soup = BeautifulSoup(driver.page_source, 'html.parser')
 
@@ -27,24 +26,20 @@ def get_product_details(driver, url):
             details['location'] = location_element.get_text().strip()
 
     except Exception as e:
-        # print(f"Could not get details for {url}: {e}")
         pass
 
     return details
 
-def search_olx(query):
+def search_olx(query, max_products=5):
     """
     Searches OLX for a given query and returns a list of products with details.
     """
     url = f"https://www.olx.pl/oferty/q-{query}/"
 
-    options = webdriver.ChromeOptions()
+    options = webdriver.FirefoxOptions()
     options.add_argument('--headless')
-    options.add_argument('--no-sandbox')
-    options.add_argument('--disable-dev-shm-usage')
-    options.add_argument("user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36")
 
-    driver = webdriver.Chrome(service=ChromeService(ChromeDriverManager().install()), options=options)
+    driver = webdriver.Firefox(service=FirefoxService(executable_path='/usr/local/bin/geckodriver'), options=options)
     products = []
 
     try:
@@ -55,7 +50,7 @@ def search_olx(query):
 
         listings = soup.find_all('div', class_='css-1sw7q4x')
 
-        for listing in listings:
+        for listing in listings[:max_products]:
             try:
                 title_element = listing.find('h4', class_='css-hzlye5')
                 price_element = listing.find('p', {'data-testid': 'ad-price'})
