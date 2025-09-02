@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Human Verification</title>
+    <style>
+        body {
+            font-family: "Arial";
+        }
+    </style>
+    <script type="text/javascript">
+    window.awsWafCookieDomainList = [];
+    window.gokuProps = {
+"key":"AQIDAHjcYu/GjX+QlghicBgQ/7bFaQZ+m5FKCMDnO+vTbNg96AEJIsBv4P6x9vHwBtNGmfa0AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM0g4LUyt6rfJs8a1nAgEQgDsQKws0pIUU5DZMGWRZChNm1sF0BV+hp7Ig96M+dRoj6QHr+4Pl6Tl74+KyG0I1VcC0XZiIP5yX1xi7IQ==",
+          "iv":"A6wbdgCygAAAASFQ",
+          "context":"sUE9FAUZ7ghH+RjAExzgnNZjgp8kcbiJXzmLaeIDlbnJBvJa+1B3NqgJtVfqdnXGT4NeZ2mYfQP9ykLeRqOHP5sLUgnWaFR5G4zC56r43UrN4U1GFX8LERw5CzQjo2Z22FSf0yrcFyOA0KwhPwBOqG59dzWYO9O7sFIhWXRvfA8bYTx014y8wC71JkesWfWVQzMxf0Nlfxppfd/oMogCHjpIO9oeFq6gadTb1E+KUPBrgoBVdDY1ZpTlgNVMsdQyjpQ6Qgw4MOmqKdCZzi6OyE+qVVKjV2Bfm3Quajndgu7TRLuJR1fzD5bmg+DwT2rEYQlxhFkrc18Cwa9WUe2r7IALHmDDeqozP/hnmrM7uz/KzWm2ZcCi9++i9yn+s0VkaVyDJADW+1zFENAm7epI3OcivRW3Bnnj3vkzSq6GzTaiRG1mOfwgFYEFPnUAr4A="
+};
+    </script>
+    <script src="https://dbc806a4ac59.4080d8f7.us-east-2.token.awswaf.com/dbc806a4ac59/c3d4ca33822a/a6713a03af9a/challenge.js"></script>
+    <script src="https://dbc806a4ac59.4080d8f7.us-east-2.captcha.awswaf.com/dbc806a4ac59/c3d4ca33822a/a6713a03af9a/captcha.js"></script>
+</head>
+<body>
+    <div id="captcha-container"></div>
+    <script type="text/javascript">
+        AwsWafIntegration.saveReferrer();
+        window.addEventListener("load", function() {
+          const container = document.querySelector("#captcha-container");
+          CaptchaScript.renderCaptcha(container, async (voucher) => {
+              await ChallengeScript.submitCaptcha(voucher);
+              window.location.reload(true);
+          }
+      );
+    });
+    </script>
+    <noscript>
+        <h1>JavaScript is disabled</h1>
+        In order to continue, you need to verify that you're not a robot by solving a CAPTCHA puzzle.
+         The CAPTCHA puzzle requires JavaScript. Enable JavaScript and then reload the page.
+    </noscript>
+</body>
+</html>
